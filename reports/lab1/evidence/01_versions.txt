@@ -1,0 +1,12 @@
+$ python --version
+Python 3.10.6
+$ java -version
+openjdk version "17.0.20.1" 2026-08-18
+OpenJDK Runtime Environment Homebrew (build 17.0.20.1+0)
+OpenJDK 64-Bit Server VM Homebrew (build 17.0.20.1+0, mixed mode, sharing)
+$ echo $JAVA_HOME
+/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
+$ which java
+/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home/bin/java
+$ python -c "import pyspark; print(pyspark.__version__)"
+3.5.10

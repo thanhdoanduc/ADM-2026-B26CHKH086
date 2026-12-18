@@ -1,0 +1,11 @@
+$ diff lab1_smoke.py.orig scripts/lab1_smoke.py
+10c10
+<     df = spark.range(0, 10000).withColumn('group_id', (F.col('id') % 5))
+---
+>     df = spark.range(0, 10000).withColumn('group_id', (F.col('id') % 10))
+18,19c18,19
+<     assert result['rows'] == 10000 and len(result['groups']) == 5
+<     assert all(c == 2000 for _, c in result['groups'])
+---
+>     assert result['rows'] == 10000 and len(result["groups"]) == 10
+>     assert all(c == 1000 for _, c in result['groups'])
