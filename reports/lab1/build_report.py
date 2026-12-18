@@ -152,7 +152,7 @@ TABLE([("PermissionError: Operation not permitted khi PySpark mở kết nối p
 H("8. Kết luận, khai báo AI và lưu ý")
 P("Đã hoàn thành các bước 1–6 của Lab 1: môi trường Spark local[2] hoạt động, smoke test cho kết quả đúng (5 × 2.000), thay đổi 10 nhóm cho kết quả 10 × 1.000 và khảo sát 17.544 dòng × 17 cột của Bike Sharing (synthetic). Chưa thực hiện phần mở rộng E1, E2 (không bắt buộc).")
 P("Khai báo AI: phần mã có sẵn là các script trong Starter; scripts/lab1_explore.py chép đúng mã trong đề; AI hỗ trợ chạy lệnh, thu kết quả và soạn báo cáo. Sinh viên cần đọc hiểu và có thể giải thích lại mã khi được hỏi.")
-P("URL kho GitHub, tag lab01 và mã commit: ____________ (bổ sung khi nộp).", i=True)
+P("URL kho GitHub: https://github.com/thanhdoanduc/ADM-2026-B26CHKH086 — Tag: lab01 — Mã commit: e5d0df8947eaadc0f25a9cfe5c3335dc9ff858ac", b=True)
 P("Tài liệu tham khảo: Fanaee-T, H. (2013). Bike Sharing [Dataset]. UCI Machine Learning Repository. DOI: 10.24432/C5W894.")
 out = R / f"ADM_{MSV}_Lab01.docx"
 d.save(out); print(out)
