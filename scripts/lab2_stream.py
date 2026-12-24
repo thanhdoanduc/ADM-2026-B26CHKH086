@@ -1,6 +1,7 @@
 """LAB 2: mô phỏng luồng file JSON vào Spark Structured Streaming local."""
 import csv
 import json
+import os
 import shutil
 import time
 from pathlib import Path
@@ -9,6 +10,8 @@ from pyspark.sql import functions as F
 from common import ROOT, spark_session, ensure_dirs
 
 ensure_dirs()
+MAX_FILES = int(os.getenv('MAX_FILES', '1'))  # thay đổi cá nhân: 1 (mẫu) hoặc 2
+EMIT_DELAY = float(os.getenv('EMIT_DELAY', '2.5'))  # giây giữa 2 file; 0 = phát dồn
 source = ROOT / 'data' / 'raw' / 'hour.csv'
 if not source.exists():
     raise SystemExit('Chạy scripts/generate_data.py trước')
@@ -41,7 +44,7 @@ with source.open(newline='',encoding='utf-8') as fp:
 spark = spark_session('ADM-Lab2-Stream')
 query = None
 try:
-    stream = (spark.readStream.schema(schema).option('maxFilesPerTrigger',1)
+    stream = (spark.readStream.schema(schema).option('maxFilesPerTrigger',MAX_FILES)
               .json(str(inbox))
               .withColumn('event_ts',F.to_timestamp('event_time','yyyy-MM-dd HH:mm:ss')))
     query = (stream.writeStream.format('parquet')
@@ -56,10 +59,14 @@ try:
                 fp.write(json.dumps(e,ensure_ascii=False)+'\n')
         pending.replace(target)  # hoàn thành file trước khi luồng nhìn thấy
         print(f'Đã phát batch {batch_id+1}/4: {target.name}')
-        time.sleep(2.5)
+        time.sleep(EMIT_DELAY)
     query.processAllAvailable()
+    batches = [{'batch_id': p['batchId'], 'rows': p['numInputRows'], 'files': p['numInputRows'] // 30}
+               for p in query.recentProgress if p['numInputRows']]
+    for b in batches:
+        print(f"Micro-batch {b['batch_id']}: {b['files']} file, {b['rows']} sự kiện")
     rows = spark.read.parquet(str(outbox)).count()
-    res = {'emitted_files':4,'expected_events':len(events),'received_events':rows,
+    res = {'emitted_files':4,'max_files_per_trigger':MAX_FILES,'emit_delay_s':EMIT_DELAY,'micro_batches':batches,'expected_events':len(events),'received_events':rows,
            'engine':'Spark Structured Streaming file source'}
     (ROOT / 'reports' / 'lab2_stream.json').write_text(json.dumps(res,indent=2,ensure_ascii=False),encoding='utf-8')
     print(json.dumps(res,indent=2,ensure_ascii=False))

@@ -1,0 +1,25 @@
+{
+  "sql": "SELECT weathersit, COUNT(*) AS n, ROUND(AVG(cnt),2) AS avg_cnt FROM bike_bronze GROUP BY weathersit ORDER BY weathersit",
+  "rows": [
+    {
+      "weathersit": 1,
+      "n": 11431,
+      "avg_cnt": 152.37
+    },
+    {
+      "weathersit": 2,
+      "n": 4680,
+      "avg_cnt": 130.23
+    },
+    {
+      "weathersit": 3,
+      "n": 1433,
+      "avg_cnt": 111.08
+    }
+  ],
+  "top": {
+    "weathersit": 1,
+    "n": 11431,
+    "avg_cnt": 152.37
+  }
+}

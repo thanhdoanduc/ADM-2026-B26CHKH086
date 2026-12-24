@@ -1,0 +1,20 @@
+{
+  "emitted_files": 4,
+  "max_files_per_trigger": 2,
+  "emit_delay_s": 0.0,
+  "micro_batches": [
+    {
+      "batch_id": 0,
+      "rows": 60,
+      "files": 2
+    },
+    {
+      "batch_id": 1,
+      "rows": 60,
+      "files": 2
+    }
+  ],
+  "expected_events": 120,
+  "received_events": 120,
+  "engine": "Spark Structured Streaming file source"
+}

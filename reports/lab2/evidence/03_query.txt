@@ -1,0 +1,36 @@
+Spark SQL: số lượt thuê trung bình theo năm và tháng
++---+----+---+-------+
+|yr |mnth|n  |avg_cnt|
++---+----+---+-------+
+|0  |1   |744|101.86 |
+|0  |2   |672|109.84 |
+|0  |3   |744|119.33 |
+|0  |4   |720|128.28 |
+|0  |5   |744|138.41 |
+|0  |6   |720|142.34 |
+|0  |7   |744|140.54 |
+|0  |8   |744|131.65 |
+|0  |9   |720|122.0  |
+|0  |10  |744|111.97 |
+|0  |11  |720|102.04 |
+|0  |12  |744|98.86  |
+|1  |1   |744|145.08 |
+|1  |2   |696|152.31 |
+|1  |3   |744|164.6  |
+|1  |4   |720|176.16 |
+|1  |5   |744|183.28 |
+|1  |6   |720|186.98 |
+|1  |7   |744|185.84 |
+|1  |8   |744|177.19 |
+|1  |9   |720|167.64 |
+|1  |10  |744|153.9  |
+|1  |11  |720|147.9  |
+|1  |12  |744|144.52 |
++---+----+---+-------+
+
+Ví dụ lọc có thể tận dụng partition pruning
+== Physical Plan ==
+*(1) ColumnarToRow
++- FileScan parquet [instant#0,dteday#1,season#2,hr#3,holiday#4,weekday#5,workingday#6,weathersit#7,temp#8,atemp#9,hum#10,windspeed#11,casual#12,registered#13,cnt#14,event_ts#15,yr#16,mnth#17] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/doanthanh/Documents/backup_google/Cao Học KHMT/ADM_lab/la..., PartitionFilters: [isnotnull(yr#16), isnotnull(mnth#17), (yr#16 = 0), (mnth#17 = 1)], PushedFilters: [], ReadSchema: struct<instant:int,dteday:date,season:int,hr:int,holiday:int,weekday:int,workingday:int,weathersi...
+
+

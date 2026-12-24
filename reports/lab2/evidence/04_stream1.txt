@@ -1,0 +1,37 @@
+Đã phát batch 1/4: batch_00.json
+Đã phát batch 2/4: batch_01.json
+Đã phát batch 3/4: batch_02.json
+Đã phát batch 4/4: batch_03.json
+Micro-batch 0: 1 file, 30 sự kiện
+Micro-batch 1: 1 file, 30 sự kiện
+Micro-batch 2: 1 file, 30 sự kiện
+Micro-batch 3: 1 file, 30 sự kiện
+{
+  "emitted_files": 4,
+  "max_files_per_trigger": 1,
+  "micro_batches": [
+    {
+      "batch_id": 0,
+      "rows": 30,
+      "files": 1
+    },
+    {
+      "batch_id": 1,
+      "rows": 30,
+      "files": 1
+    },
+    {
+      "batch_id": 2,
+      "rows": 30,
+      "files": 1
+    },
+    {
+      "batch_id": 3,
+      "rows": 30,
+      "files": 1
+    }
+  ],
+  "expected_events": 120,
+  "received_events": 120,
+  "engine": "Spark Structured Streaming file source"
+}

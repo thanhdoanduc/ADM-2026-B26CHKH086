@@ -1,0 +1,32 @@
+{
+  "source_rows": 17544,
+  "bronze_rows": 17544,
+  "scale_demo_rows": 175440,
+  "replicas": 10,
+  "scale_demo_mb": 5.34,
+  "source_columns": [
+    "instant",
+    "dteday",
+    "season",
+    "yr",
+    "mnth",
+    "hr",
+    "holiday",
+    "weekday",
+    "workingday",
+    "weathersit",
+    "temp",
+    "atemp",
+    "hum",
+    "windspeed",
+    "casual",
+    "registered",
+    "cnt",
+    "event_ts"
+  ],
+  "bronze_partitions": [
+    "yr",
+    "mnth"
+  ],
+  "notice": "scale_demo chỉ là bản nhân bản 10x để luyện Spark"
+}

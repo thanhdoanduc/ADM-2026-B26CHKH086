@@ -81,3 +81,18 @@ Có thể cài riêng PyTorch CPU, không thay đổi requirements.txt bắt bu�
 ```
 
 Mô hình minh họa gồm hai hidden layers (32,16), 100 epochs, chạy CPU; kết quả tại `reports/lab4_torch_optional.json`. **Không cần làm phần này để hoàn thành các yêu cầu cốt lõi.**
+
+## Lab 02 (B26CHKH086)
+
+Môi trường: macOS, Java 17, Python 3.10.6, PySpark 3.5.10. Dữ liệu **mô phỏng** (seed 2026), xem `data/PROVENANCE.md`.
+
+```bash
+.venv/bin/python scripts/lab2_batch.py                              # REPLICAS=15 để nhân bản 15x
+.venv/bin/python scripts/lab2_query.py
+.venv/bin/python scripts/lab2_stream.py                             # MAX_FILES=2 EMIT_DELAY=0
+.venv/bin/python scripts/lab2_group.py
+python3 reports/lab2/chart.py                                       # cần Pillow
+python3 reports/lab2/build_report.py                                # cần Google Chrome (macOS)
+```
+
+Kết quả: 17.544 dòng nguồn = Bronze; scale_demo 175.440 (10x), 263.160 (15x); streaming 120/120 sự kiện. Hạn chế: chạy một máy, chưa thử restart từ checkpoint, chưa làm E1/E2. Phần AI hỗ trợ được ghi trong báo cáo `reports/lab2/`.
