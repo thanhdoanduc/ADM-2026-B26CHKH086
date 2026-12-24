@@ -110,7 +110,7 @@ query = stream.writeStream.format('parquet').option('path', outbox)
 <p>Pipeline batch giữ nguyên số dòng khi chuyển CSV sang Parquet; truy vấn có điều kiện trên yr, mnth dùng được partition pruning; streaming nhận đủ 120 sự kiện.</p>
 <p><b>Mã có sẵn:</b> lab2_batch.py, lab2_query.py, lab2_stream.py, common.py, generate_data.py (starter). <b>Phần do AI viết hoặc sửa theo yêu cầu của sinh viên:</b> tùy chọn REPLICAS, MAX_FILES, EMIT_DELAY và log micro-batch; lab2_group.py; chart.py; build_report.py. AI cũng chạy các lệnh trong khung Terminal của ứng dụng Claude, chụp ảnh màn hình (dòng lệnh hiển thị qua hàm bọc claude_run), thu kết quả và soạn thảo báo cáo.</p>
 <p>Tài liệu: Fanaee-T, H. (2013). Bike Sharing [Dataset]. UCI Machine Learning Repository. DOI: 10.24432/C5W894. Apache Spark 3.5.10, Structured Streaming Programming Guide.</p>
-<p><b>Repository:</b> https://github.com/thanhdoanduc/ADM-2026-{MSV} — <b>Tag:</b> lab02 — <b>Commit:</b> <span class="todo">[điền sau khi commit]</span></p>'''
+<p><b>Repository:</b> https://github.com/thanhdoanduc/ADM-2026-{MSV} — <b>Tag:</b> lab02 — <b>Commit:</b> d881fef643416ab695f113036bfedffaca8dbe45</p>'''
 
 css = '''@page{size:A4;margin:15mm} body{font:11pt/1.3 "Times New Roman",serif} h1{font-size:16pt;text-align:center}
 h2{font-size:13.5pt;margin:12px 0 6px} h3{font-size:12pt;margin:10px 0 4px} h2,h3,.cap{break-after:avoid}
