@@ -116,7 +116,7 @@ css = '''@page{size:A4;margin:15mm} body{font:11pt/1.3 "Times New Roman",serif} 
 h2{font-size:13.5pt;margin:12px 0 6px} h3{font-size:12pt;margin:10px 0 4px} h2,h3,.cap{break-after:avoid}
 table{border-collapse:collapse;width:100%;break-inside:avoid} td,th{border:1px solid #555;padding:2px 6px;text-align:left}
 pre{font:8.5pt Menlo,monospace;background:#f3f3f3;padding:6px;white-space:pre-wrap;break-inside:avoid}
-figure{margin:6px 0;break-inside:avoid;text-align:center} img{max-width:100%;max-height:72mm}
+figure{margin:6px 0;break-inside:avoid;text-align:center} img{max-width:calc(100% - 14px);max-height:72mm;border:1.5px solid #555;border-radius:8px;padding:5px;background:#fff}
 .cap{font-weight:bold;text-align:center;margin:4px 0} .note{font-style:italic;margin:2px 0 8px} .todo{background:#fff2a8} .row{display:flex;gap:8px;align-items:flex-start;break-inside:avoid} .row figure{flex:1;min-width:0} .row img{max-height:95mm}'''
 out = D / f'ADM_{MSV}_Lab02.pdf'
 with tempfile.TemporaryDirectory() as t:
